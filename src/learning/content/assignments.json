@@ -1,0 +1,30 @@
+[
+  {
+    "id": "memory",
+    "lesson": "signals",
+    "title": "让一个 RAM 字节加一",
+    "prompt": "DS=1000H，BX=0030H。读取 [BX] 的字节、加 1，并将结果存回 [BX]，同时保留在 AL。按 8 位计算后用 HLT 结束。",
+    "starter": "; DS 与 BX 由练习初始化\n; 在这里编写访存与计算\nHLT\n"
+  },
+  {
+    "id": "add",
+    "lesson": "overflow",
+    "title": "验证 8 位加法的两种溢出",
+    "prompt": "计算 AL 加 BL，把低八位结果留在 AL。结束前保留这次加法产生的 CF 与 OF，用 HLT 结束。",
+    "starter": "; AL 与 BL 由练习初始化\nHLT\n"
+  },
+  {
+    "id": "xor",
+    "lesson": "logic",
+    "title": "用异或翻转指定的 16 位",
+    "prompt": "用 BX 作为掩码翻转 AX 的相应位，结果留在 AX。输入会在多组数据中变化。用 HLT 结束。",
+    "starter": "; AX 与 BX 由练习初始化\nHLT\n"
+  },
+  {
+    "id": "segword",
+    "lesson": "ch2-physical",
+    "title": "把 DS:BX 指向的一个字读入 AX",
+    "prompt": "装载环境为 DS:BX 提供两个连续字节。读出一个小端字到 AX 后，以 HLT 结束。三组地址与数据都不同。",
+    "starter": "; DS 与 BX 由练习初始化\n; 在这里读取一个字\nHLT\n"
+  }
+]

@@ -1,0 +1,18 @@
+[package]
+name = "academy8086"
+version = "0.6.2"
+description = "8086 Academy technical prototype"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["sync"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_UI_Controls_Dialogs"] }
+marty_core = { path = "../third-party/martypc/crates/lib/marty_core", default-features = false, features = ["cpu_collect_cycle_states"] }
+
+[dev-dependencies]
+serde_json = "1"

@@ -1,0 +1,136 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #e6edf6;
+  background: #0b111a;
+  font-synthesis: none;
+  --panel: #111925;
+  --line: #263549;
+  --muted: #9cafc5;
+  --blue: #79b7ff;
+  --green: #69e4b5;
+  --amber: #edbd7a;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 340px; }
+button { font: inherit; }
+button:focus-visible, .pin:focus-visible { outline: 2px solid #82c7ff; outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+[hidden] { display: none !important; }
+
+.app-shell { max-width: 1740px; margin: auto; }
+.app-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 13px clamp(18px, 3vw, 46px); border-bottom: 1px solid var(--line);
+  background: #0f1621;
+}
+.app-brand { display: flex; gap: 11px; align-items: center; font-weight: 650; letter-spacing: .015em; }
+.app-mark {
+  display: grid; place-items: center; width: 33px; height: 31px; border-radius: 7px;
+  font: 700 15px var(--mono); color: #91e4db; background: #163032; border: 1px solid #356163;
+}
+.prototype-label { color: var(--muted); font-size: .8rem; }
+.workbench, .lesson { margin: 0 clamp(18px, 3vw, 46px); }
+.workbench-head {
+  display: flex; justify-content: space-between; align-items: end; gap: 20px;
+  padding: 23px 0 15px;
+}
+.section-label { margin: 0 0 7px; color: #9dbfde; font-size: .78rem; letter-spacing: .06em; }
+h1 { margin: 0; font-size: clamp(1.42rem, 2.7vw, 2.04rem); font-weight: 670; letter-spacing: -.035em; }
+.workspace-nav, .segmented, .zoom { display: inline-flex; gap: 3px; padding: 3px; }
+.workspace-nav, .segmented { background: #0b121e; border: 1px solid var(--line); border-radius: 8px; }
+.workspace-nav button, .segmented button, .zoom button, .layer-controls button {
+  cursor: pointer; padding: 6px 10px; border: 1px solid transparent; border-radius: 5px;
+  color: var(--muted); background: transparent; white-space: nowrap; font-size: .82rem;
+}
+.workspace-nav button[aria-pressed="true"], .segmented button[aria-pressed="true"] {
+  background: #223651; border-color: #355273; color: #e3f0ff;
+}
+.zoom button:hover, .layer-controls button:hover { background: #233249; color: #eff4ff; }
+.zoom { font-family: var(--mono); }
+.diagram-panel { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+.diagram-toolbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  min-height: 49px; padding: 6px 14px; border-bottom: 1px solid var(--line);
+}
+.pin-stage { display: grid; grid-template-columns: minmax(0, 1fr) 265px; min-height: 340px; }
+.drawing-scroll {
+  overflow: auto; min-width: 0; scrollbar-color: #35475e #101927;
+  background: radial-gradient(ellipse at 50% 45%, #192737 0, #111b2a 44%, #0c1522 100%);
+}
+.pin-stage .drawing-scroll { max-height: 522px; text-align: center; }
+.pin-drawing { display: inline-block; vertical-align: top; min-width: 520px; max-width: none; }
+.pin-information { border-left: 1px solid var(--line); padding: 28px 21px; }
+.information-caption { color: var(--muted); font: .85rem var(--mono); }
+.information-caption span { margin-left: 7px; color: #83cbd5; font: .73rem Inter, "Microsoft YaHei UI", sans-serif; }
+.pin-information h2 { margin: 15px 0 8px; font: 650 2rem var(--mono); }
+.signal-class { color: #8acbbb; font-size: .84rem; }
+.pin-information p, .lesson-intro > p:not(.section-label), .phase-explainer p, .schematic-note {
+  color: #c0cee0; line-height: 1.65; font-size: .89rem;
+}
+.pin-information .source-note, .source-note { color: var(--muted); font-size: .76rem; }
+.pin-legend { margin-top: 32px; line-height: 1.6; color: #a5b7cd; font-size: .73rem; }
+.pin { cursor: pointer; outline: none; }
+.pin-hit { fill: transparent; }
+.pin:hover .pin-hit, .pin:focus-visible .pin-hit, .pin-selected .pin-hit { fill: #25557b75; stroke: #86c5ee; }
+.pin-lead { fill: url(#dip-lead); stroke: #a4b4c4; stroke-width: .43; }
+.pin-selected .pin-lead, .pin:hover .pin-lead { fill: #85dae6; stroke: #d7fcff; }
+.pin-name, .pin-number, .pin-direction, .dip-etch { font: 13px var(--mono); fill: #d8e9f7; }
+.pin-number { fill: #9ab0c9; font-weight: 650; }
+.pin-direction { fill: #86a6c1; font-size: 10px; }
+.dip-etch { fill: #8a9eba; letter-spacing: 2px; font-size: 11px; }
+.dip-model { fill: #b3c4d9; letter-spacing: 4px; font-size: 41px; font-weight: 700; }
+.chip-inset { fill: none; stroke: #344458; }
+
+.schematic-stage { text-align: center; max-height: 575px; }
+.schematic-drawing { display: inline-block; width: min(100%, 1060px); min-width: 740px; vertical-align: top; }
+.layer-controls { display: flex; gap: 3px; }
+.layer-controls button { display: flex; align-items: center; gap: 6px; }
+.layer-controls button[aria-pressed="false"] { opacity: .55; text-decoration: line-through; }
+.layer-controls span { width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+.layer-controls .address, .net-layer.address { color: var(--blue); }
+.layer-controls .data, .net-layer.data { color: var(--green); }
+.layer-controls .control, .net-layer.control { color: var(--amber); }
+.schematic-device rect { fill: #142235; stroke: #6686a6; stroke-width: 1.4; }
+.schematic-device path { stroke: #425d77; }
+.device-name { fill: #e1effe; font: 700 25px var(--mono); }
+.device-role { fill: #a1bbd6; font-size: 13px; }
+.net { fill: none; stroke: currentColor; stroke-width: 2; opacity: .46; }
+.net-active { stroke-width: 3.7; opacity: 1; }
+.net-label { fill: currentColor; font: 13px var(--mono); }
+.port-label { fill: #c1d5ea; font-size: 13px; }
+.omitted-label { fill: #98adc5; font-size: 12px; }
+.board-overline { fill: #99b8d5; font-size: 14px; }
+.board-address { fill: #e0edf9; font: 650 24px var(--mono); }
+.phase-explainer {
+  display: flex; gap: 14px; align-items: center; padding: 13px 16px 8px;
+  border-top: 1px solid var(--line);
+}
+.phase-explainer h2 { margin: 0; font-size: 1rem; }
+.phase-explainer p { margin: 3px 0 0; }
+.phase-code { font: 700 1.05rem var(--mono); color: #94e0db; background: #17383b; padding: 8px; border-radius: 6px; }
+.signal-levels { margin-left: auto; color: var(--amber); flex-shrink: 0; font: .77rem var(--mono); }
+.schematic-note { margin: 0; padding: 0 16px 12px; color: var(--muted); font-size: .75rem; }
+.lesson {
+  display: grid; grid-template-columns: minmax(210px, .8fr) minmax(0, 1.2fr);
+  gap: 20px; padding: 16px 0 24px;
+}
+.lesson-intro { padding: 11px 1px 9px; }
+.lesson-intro h2 { margin: 0; font-size: 1.14rem; }
+.editor-panel { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #0c121c; }
+.editor-panel header {
+  display: flex; justify-content: space-between; padding: 7px 11px; border-bottom: 1px solid var(--line);
+  background: #131e2d; color: var(--muted); font: .75rem var(--mono);
+}
+.editor-container { height: 185px; }
+@media (max-width: 850px) {
+  .pin-stage { grid-template-columns: minmax(0, 1fr) 188px; }
+  .pin-information { padding: 16px; }
+  .signal-levels { display: none; }
+}
+@media (max-width: 640px) {
+  .pin-stage, .lesson { grid-template-columns: 1fr; }
+  .pin-information { border-left: 0; border-top: 1px solid var(--line); }
+  .workbench-head { flex-wrap: wrap; align-items: start; }
+}

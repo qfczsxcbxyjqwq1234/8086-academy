@@ -1,0 +1,139 @@
+[
+  {
+    "id": "register-mov",
+    "name": "跟踪立即数进入 AX",
+    "detail": "用真实寄存器显示观察 MOV。",
+    "example": "ch3-12-1",
+    "target": "editor"
+  },
+  {
+    "id": "memory-word",
+    "name": "读出 BX 指向的一个字",
+    "detail": "运行老师的 MOV AX,[BX]，查看存储体、总线阶段和寄存器。",
+    "example": "ch3-28-1",
+    "target": "bus"
+  },
+  {
+    "id": "cpu-add",
+    "name": "ADD 与标志位",
+    "detail": "观察 AX/BX、ALU 路径以及 FLAGS。",
+    "example": "ch3-175-5",
+    "target": "cpu"
+  },
+  {
+    "id": "extend",
+    "name": "从 AL 扩展到 AX",
+    "detail": "载入经过验证的 CBW 例子，比较 AH 与 AL。",
+    "example": "ch3-109-2",
+    "target": "editor"
+  },
+  {
+    "id": "pins",
+    "name": "8086 DIP-40 真实引脚",
+    "detail": "查看 AD0、ALE、RD# 的封装位置和端点。",
+    "target": "package"
+  },
+  {
+    "id": "board",
+    "name": "完整最小模式电路",
+    "detail": "在真实网表中追踪 8282、8286 与 SRAM。",
+    "target": "board"
+  },
+  {
+    "id": "write-cycle",
+    "name": "SRAM 读、加一、写回",
+    "detail": "检测真实写入事件，并在电路中高亮 WR# 路径。",
+    "sample": "memory",
+    "target": "board"
+  },
+  {
+    "id": "port",
+    "name": "LPT 端口读回",
+    "detail": "通过应用中的 MartyPC LPT 设备观察 IN 和 OUT。",
+    "sample": "port",
+    "target": "bus"
+  },
+  {
+    "id": "flags",
+    "name": "在真实 8086 上验证 CF 与 OF",
+    "detail": "载入补充的 8 位加法实验，逐步核对两类溢出。",
+    "sample": "flags",
+    "target": "cpu"
+  },
+  {
+    "id": "ascii-memory",
+    "name": "向真实 RAM 写入字符 A",
+    "detail": "在地址 10030H 对照 41H 和 ASCII 栏的 A。",
+    "sample": "ascii",
+    "target": "editor"
+  },
+  {
+    "id": "logic",
+    "name": "按位运算与掩码",
+    "detail": "载入老师的 AND 例子并对照 FLAGS。",
+    "example": "ch3-129-1",
+    "target": "cpu"
+  },
+  {
+    "id": "system-registers",
+    "name": "联合调试 · 寄存器传送",
+    "detail": "观察老师的寄存器 MOV。预取独立标注。",
+    "example": "ch3-14-1",
+    "target": "joint"
+  },
+  {
+    "id": "system-read",
+    "name": "联合调试 · 字节读取",
+    "detail": "编译后电路单步，观察读请求与 AL。",
+    "sample": "sys-read",
+    "target": "joint"
+  },
+  {
+    "id": "system-write",
+    "name": "联合调试 · 低字节写回",
+    "detail": "用 WR#、数据方向和 10030H 旧值与新值对应写动作。",
+    "sample": "memory",
+    "target": "joint"
+  },
+  {
+    "id": "system-stack",
+    "name": "联合调试 · PUSH 与 POP",
+    "detail": "观察 SS:SP 与两个内存字节。",
+    "sample": "sys-stack",
+    "target": "joint"
+  },
+  {
+    "id": "system-alu",
+    "name": "联合调试 · 算术与 FLAGS",
+    "detail": "用两种 8 位加法对照真实 CF 与 OF。",
+    "sample": "flags",
+    "target": "joint"
+  },
+  {
+    "id": "system-ds",
+    "name": "联合调试 · 显式 DS 配套实验",
+    "detail": "AI 补充语法，复现课件的 DS:[2000H] 读取；目标 AX=1234H。",
+    "sample": "sys-ds",
+    "target": "joint"
+  },
+  {
+    "id": "system-es",
+    "name": "联合调试 · 老师 ES 例题",
+    "detail": "装载验证条件，电路单步查看 16000H 与 AX=5678H。",
+    "example": "ch2-31-2",
+    "target": "joint"
+  },
+  {
+    "id": "system-board",
+    "name": "联合调试 · 完整最小模式网表",
+    "detail": "展开 AD、LA 和 D 总线，追踪器件脚位。",
+    "target": "joint"
+  },
+  {
+    "id": "system-odd-word",
+    "name": "联合调试 · 奇地址读字",
+    "detail": "BX=0031H，高、低存储体依次响应。",
+    "sample": "sys-odd",
+    "target": "joint"
+  }
+]
