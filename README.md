@@ -31,6 +31,14 @@ Windows x64 桌面应用。打开后进入学习首页。课程中心含全部 1
 
     ./tests/native-check.ps1 -Executable ./src-tauri/target/release/academy8086.exe -PlaywrightDir <PlaywrightCore目录> -EvidenceDir <记录目录> -ValidationScript phase6-check.mjs
 
+## 课件原页
+
+「查看原页」通过本机 PowerPoint 打开原始课件，依赖环境变量 `ACADEMY_COURSE_DIR` 指向存放课件 .ppt 的目录：
+
+    setx ACADEMY_COURSE_DIR "D:\course-ppt"
+
+未设置该变量时，原页定位不可用，其余功能不受影响。课件原件、私有全文索引与学习档案不在本仓库内。课程代码库保留页码、标题、程序与判分初值，不含课件原文摘录。
+
 ## 项目文档
 
 [应用架构](docs/ARCHITECTURE.md) · [设计决策](docs/TECHNICAL_DECISIONS.md) · [开发进度](docs/PROGRESS.md) · [后续计划](docs/DEVELOPMENT_ROADMAP.md) · [执行器比较](docs/EMULATOR_COMPARISON.md) · [课程指令测试](docs/INSTRUCTION_TEST_PLAN.md)
